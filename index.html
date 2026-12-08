@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#06151b">
+  <meta name="description" content="SIMONEY CYBORG Calculator">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <title>SIMONEY CYBORG CALCULATOR</title>
+  <style>
+    *{box-sizing:border-box} body{margin:0;min-height:100vh;background:radial-gradient(circle at top,#12333d,#03090d 65%);color:#d9ffff;font-family:system-ui,Arial,sans-serif;display:grid;place-items:center;padding:20px}
+    .app{width:min(100%,390px);border:1px solid #00e5d4;border-radius:22px;padding:22px;background:#07151ddd;box-shadow:0 0 28px #00e5d433}
+    h1{font-size:25px;letter-spacing:2px;color:#00ffe1;margin:0;text-shadow:0 0 14px #00ffe188}
+    .sub{color:#78aeb5;font-size:11px;letter-spacing:2px;margin:6px 0 22px}
+    input{width:100%;padding:15px;margin:7px 0;background:#020a0e;border:1px solid #17616a;border-radius:10px;color:#eaffff;font-size:18px;outline:none}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+    button{padding:14px;border:1px solid #00d9c6;border-radius:10px;background:#092b31;color:#00ffe1;font-size:20px;font-weight:700}
+    button:active{transform:scale(.97);background:#0c454b}
+    .result{margin-top:18px;padding:17px;border-radius:12px;background:#020a0e;border:1px solid #17616a;min-height:72px}
+    .label{font-size:10px;letter-spacing:2px;color:#78aeb5}.answer{font-size:27px;color:#00ffe1;overflow-wrap:anywhere;margin-top:5px}
+    footer{text-align:center;color:#4e858c;font-size:10px;letter-spacing:1px;margin-top:20px}
+  </style>
+</head>
+<body>
+  <main class="app">
+    <h1>SIMONEY CYBORG</h1>
+    <div class="sub">CALCULATOR // V1.0 · SYSTEM ONLINE</div>
+    <input id="a" type="number" inputmode="decimal" placeholder="Enter first number">
+    <input id="b" type="number" inputmode="decimal" placeholder="Enter second number">
+    <div class="grid">
+      <button data-op="add">+</button><button data-op="sub">−</button>
+      <button data-op="mul">×</button><button data-op="div">÷</button>
+    </div>
+    <section class="result">
+      <div class="label">CALCULATION OUTPUT</div>
+      <div class="answer" id="result" aria-live="polite">Awaiting input...</div>
+    </section>
+    <footer>SIMONEY TECH SYSTEMS · CYBER CORE ACTIVE</footer>
+  </main>
+  <script>
+    const a=document.getElementById('a'),b=document.getElementById('b'),out=document.getElementById('result');
+    document.querySelectorAll('button[data-op]').forEach(btn=>btn.addEventListener('click',()=>{
+      if(a.value.trim()===''||b.value.trim()===''){out.textContent='Enter both numbers first.';return;}
+      const x=Number(a.value),y=Number(b.value);let answer;
+      switch(btn.dataset.op){
+        case 'add':answer=x+y;break;case 'sub':answer=x-y;break;
+        case 'mul':answer=x*y;break;case 'div':
+          if(y===0){out.textContent='Cannot divide by zero.';return;} answer=x/y;break;
+      }
+      out.textContent=Number.isFinite(answer)?String(Number(answer.toPrecision(12))):'Invalid result';
+    }));
+    if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
+  </script>
+</body>
+</html>
